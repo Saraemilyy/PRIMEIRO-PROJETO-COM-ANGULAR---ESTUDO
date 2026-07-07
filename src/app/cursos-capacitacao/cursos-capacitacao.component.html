@@ -1,0 +1,283 @@
+<!-- ============================================================== -->
+<!-- Página de Cursos de Capacitação -->
+<!-- ============================================================== -->
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <!-- Cabeçalho -->
+    <div class="text-center mb-4 p-4 bg-primary text-white rounded shadow">
+      <p></p>
+      <h1 class="display-5">Cursos de Capacitação - JCA Soluções</h1>
+      <p class="lead">Recursos educacionais organizados por área de conhecimento</p>
+    </div>
+
+    <!-- Botões de Ação 
+    <div class="m-t-12 mb-4">
+      <button mat-stroked-button color="primary" class="m-r-8">
+        <mat-icon>edit</mat-icon> Editar
+      </button>   
+      <button mat-stroked-button color="primary" class="m-r-8">
+        <mat-icon>add</mat-icon> Adicionar
+      </button>
+      <button mat-stroked-button color="warn">
+        <mat-icon>delete</mat-icon> Excluir
+      </button>
+    </div>
+    -->
+    
+    <!-- Seção 1: Plataformas Gratuitas -->
+    <mat-card class="mb-4">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="mr-2">school</mat-icon>
+          Plataformas Gratuitas de Ensino
+        </mat-card-title>
+        <mat-card-subtitle></mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="row">
+          <div class="col-md-6 col-lg-4 mb-3" *ngFor="let plataforma of plataformasGratuitas">
+            <mat-card class="h-100 curso-card">
+              <mat-card-header>
+                <mat-card-title class="curso-titulo">{{ plataforma.nome }}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <p class="curso-descricao">{{ plataforma.descricao }}</p>
+                <div *ngIf="plataforma.observacao" class="alert alert-warning">
+                </div>
+              </mat-card-content>
+              <mat-card-actions>
+                <button mat-raised-button color="primary" (click)="abrirLink(plataforma.url)">
+                  <mat-icon>launch</mat-icon>
+                  Acessar Plataforma
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Seção 2: Cursos Dev Samurai -->
+    <mat-card class="mb-4">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="mr-2">code</mat-icon>
+          Cursos Dev Samurai
+        </mat-card-title>
+        <mat-card-subtitle>Cursos específicos de desenvolvimento web</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="alert alert-info mb-3">
+          <mat-icon>info</mat-icon>
+          <strong>Atenção:</strong> Disponível apenas até o fim do ano
+        </div>
+        
+        <div class="row">
+          <!-- Frontend -->
+          <div class="col-md-6 mb-4">
+            <h4><mat-icon>web</mat-icon> Frontend</h4>
+            <mat-list>
+              <mat-list-item *ngFor="let curso of cursosDevSamurai.slice(2, 7)">
+                <mat-icon matListItemIcon>play_circle_outline</mat-icon>
+                <div matListItemTitle>{{ curso.nome }}</div>
+                <button mat-icon-button (click)="abrirLink(curso.url)" matListItemMeta>
+                  <mat-icon>launch</mat-icon>
+                </button>
+              </mat-list-item>
+            </mat-list>
+          </div>
+
+          <!-- Backend e Lógica -->
+          <div class="col-md-6 mb-4">
+            <h4><mat-icon>storage</mat-icon> Backend & Lógica</h4>
+            <mat-list>
+              <mat-list-item *ngFor="let curso of getBackendCursos()">
+                <mat-icon matListItemIcon>play_circle_outline</mat-icon>
+                <div matListItemTitle>{{ curso?.nome }}</div>
+                <button mat-icon-button (click)="abrirLink(curso?.url || '')" matListItemMeta>
+                  <mat-icon>launch</mat-icon>
+                </button>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Seção 3: Cursos de Banco de Dados -->
+    <mat-card class="mb-4">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="mr-2">storage</mat-icon>
+          Cursos de Banco de Dados
+        </mat-card-title>
+        <mat-card-subtitle>Aprenda SQL e gerenciamento de dados</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="row">
+          <div class="col-md-6 mb-3" *ngFor="let curso of cursosBancoDados">
+            <mat-card class="h-100 curso-card">
+              <mat-card-header>
+                <mat-card-title class="curso-titulo">{{ curso?.nome }}</mat-card-title>
+                <mat-card-subtitle>{{ curso?.plataforma }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <p class="curso-descricao">{{ curso?.descricao }}</p>
+              </mat-card-content>
+              <mat-card-actions>
+                <button mat-raised-button color="primary" (click)="abrirLink(curso?.url || '')">
+                  <mat-icon>play_arrow</mat-icon>
+                  Assistir Curso
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+        
+        <div class="alert alert-info">
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Seção 4: Recursos sobre APIs -->
+    <mat-card class="mb-4">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="mr-2">api</mat-icon>
+          Definições e Conceitos de API
+        </mat-card-title>
+        <mat-card-subtitle>Materiais educativos sobre APIs, REST e WebServices</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngFor="let categoria of recursosAPI" class="mb-4">
+          <h4>
+            <mat-icon>{{ categoria?.icone }}</mat-icon>
+            {{ categoria?.titulo }}
+          </h4>
+
+          <div class="row">
+            <div class="col-md-6 col-lg-4 mb-3" *ngFor="let recurso of categoria?.recursos">
+              <mat-card class="h-100 recurso-card">
+                <mat-card-header>
+                  <mat-card-title class="recurso-titulo">{{ recurso?.nome }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <p class="recurso-descricao">{{ recurso?.descricao }}</p>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button mat-raised-button color="accent" (click)="abrirLink(recurso?.url || '')">
+                    <mat-icon *ngIf="categoria?.icone === 'play_circle_filled'">play_arrow</mat-icon>
+                    <mat-icon *ngIf="categoria?.icone === 'article'">article</mat-icon>
+                    {{ categoria?.icone === 'play_circle_filled' ? 'Assistir' : 'Ler Artigo' }}
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Seção 5: Cursos Existentes (mantidos do template original) -->
+    <mat-card class="mb-4">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="mr-2">library_books</mat-icon>
+          Outros Cursos Recomendados
+        </mat-card-title>
+        <mat-card-subtitle>Cursos adicionais por área de conhecimento</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <!-- Análise de Dados -->
+        <div class="mb-4 p-4 bg-white border rounded shadow-sm">
+          <h4 class="mb-3">
+            <mat-icon class="mr-2">analytics</mat-icon>
+            Análise de Dados e Business Intelligence
+          </h4>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>SQL para Análise de Dados: Do básico ao avançado</div>
+              <div matListItemLine>Plataforma: Udemy</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://www.udemy.com/course/sql-para-analise-de-dados/?couponCode=8971D1DFBD0DE500B7FF')">
+                Acessar
+              </button>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>Google Data Analytics Professional Certificate</div>
+              <div matListItemLine>Plataforma: Coursera (Google)</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://lnkd.in/dhwtVMDZ')">
+                Acessar
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+
+        <!-- Inteligência Artificial -->
+        <div class="mb-4 p-4 bg-white border rounded shadow-sm">
+          <h4 class="mb-3">
+            <mat-icon class="mr-2">psychology</mat-icon>
+            Inteligência Artificial e Machine Learning
+          </h4>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>Introduction to Generative AI</div>
+              <div matListItemLine>Plataforma: Coursera (Google)</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://lnkd.in/dip3WvAU')">
+                Acessar
+              </button>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>Introduction to Large Language Models</div>
+              <div matListItemLine>Plataforma: Coursera (Google)</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://lnkd.in/dMym3JTQ')">
+                Acessar
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+
+        <!-- Gestão e Produtividade -->
+        <div class="mb-4 p-4 bg-white border rounded shadow-sm">
+          <h4 class="mb-3">
+            <mat-icon class="mr-2">business</mat-icon>
+            Gestão e Produtividade
+          </h4>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>Google Project Management: Professional Certificate</div>
+              <div matListItemLine>Plataforma: Coursera (Google)</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://lnkd.in/dSVg_gUX')">
+                Acessar
+              </button>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon matListItemIcon>school</mat-icon>
+              <div matListItemTitle>Agile Project Management</div>
+              <div matListItemLine>Plataforma: Coursera (Google)</div>
+              <button mat-raised-button color="primary" matListItemMeta 
+                      (click)="abrirLink('https://lnkd.in/dYV_w849')">Acessar</button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Rodapé -->
+    <div class="text-center p-3 bg-light border rounded shadow-sm">
+      <p class="mb-0">
+        <mat-icon>copyright</mat-icon>
+        {{ getCurrentYear() }} JCA Soluções. Todos os direitos reservados.
+      </p>
+    </div>
+  </mat-card-content>
+</mat-card>

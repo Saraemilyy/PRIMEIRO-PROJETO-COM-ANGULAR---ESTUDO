@@ -1,0 +1,106 @@
+<mat-card class="cardWithShadow theme-card elevation-8">
+  <mat-card-header class="bg-primary-50 p-24">
+    <mat-card-title class="m-b-0 text-primary-800">
+      <mat-icon class="m-r-12">support_agent</mat-icon>
+      Novo Chamado de Suporte
+    </mat-card-title>
+    <mat-card-subtitle class="m-t-8 text-secondary">
+      Preencha os dados abaixo para abrir um novo chamado
+    </mat-card-subtitle>
+  </mat-card-header>
+  
+  <mat-card-content class="p-24">
+    <form [formGroup]="chamadoForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- Título do Chamado -->
+        <div class="col-lg-12 m-b-24">
+          <mat-label class="f-w-600 m-b-12 d-block text-primary">
+            <mat-icon class="vertical-align-middle m-r-8" style="font-size: 18px;">title</mat-icon>
+            Título do Chamado
+          </mat-label>
+          <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="titulo" placeholder="Ex: Problema com acesso ao sistema" />
+            <mat-icon matSuffix>text_fields</mat-icon>
+            <mat-hint>Descreva brevemente o assunto</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!-- Mensagem Detalhada -->
+        <div class="col-lg-12 m-b-24">
+          <mat-label class="f-w-600 m-b-12 d-block text-primary">
+            <mat-icon class="vertical-align-middle m-r-8" style="font-size: 18px;">description</mat-icon>
+            Descrição Detalhada
+          </mat-label>
+          <mat-form-field appearance="outline" class="w-100" color="primary">
+            <textarea matInput formControlName="mensagem" placeholder="Descreva o problema em detalhes..." 
+                     rows="4" style="resize: vertical;"></textarea>
+            <mat-icon matSuffix>notes</mat-icon>
+            <mat-hint>Inclua passos para reproduzir o problema</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!-- Setor e Produto em linha -->
+        <div class="col-lg-6 m-b-24">
+          <mat-label class="f-w-600 m-b-12 d-block text-primary">
+            <mat-icon class="vertical-align-middle m-r-8" style="font-size: 18px;">business</mat-icon>
+            Setor Responsável
+          </mat-label>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="setor" [(value)]="setorSelecionado">
+              <mat-option value="">Selecione um setor</mat-option>
+              @for(option of setor; track option.value) {
+                <mat-option [value]="option.value">
+                  <div class="d-flex align-items-center">
+                    <mat-icon class="m-r-8" style="font-size: 18px;">{{option.icon}}</mat-icon>
+                    {{option.viewValue}}
+                  </div>
+                </mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>keyboard_arrow_down</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-lg-6 m-b-24">
+          <mat-label class="f-w-600 m-b-12 d-block text-primary">
+            <mat-icon class="vertical-align-middle m-r-8" style="font-size: 18px;">inventory_2</mat-icon>
+            Produto/Sistema
+          </mat-label>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="produto" [(value)]="produtoSelecionado">
+              <mat-option value="">Selecione um produto</mat-option>
+              @for(option of produto; track option.value) {
+                <mat-option [value]="option.value">
+                  <div class="d-flex align-items-center">
+                    <mat-icon class="m-r-8" style="font-size: 18px;">{{option.icon}}</mat-icon>
+                    {{option.viewValue}}
+                  </div>
+                </mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>keyboard_arrow_down</mat-icon>
+          </mat-form-field>
+        </div>
+
+      </div>
+
+      <!-- Ações -->
+      <div class="d-flex justify-content-end gap-16 m-t-32 p-t-24 border-top">
+        <button mat-stroked-button color="warn" type="button" (click)="limparCampos()" class="px-24">
+          <mat-icon class="m-r-8">clear</mat-icon>
+          Limpar Campos
+        </button>
+        
+        <button mat-stroked-button color="accent" type="button" [routerLink]="['/chamados']" class="px-24">
+          <mat-icon class="m-r-8">arrow_back</mat-icon>
+          Voltar
+        </button>
+        
+        <button mat-flat-button color="primary" type="submit" class="px-32" [disabled]="!chamadoForm.valid">
+          <mat-icon class="m-r-8">send</mat-icon>
+          Publicar Chamado
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
